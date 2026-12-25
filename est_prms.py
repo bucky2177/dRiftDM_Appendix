@@ -36,6 +36,9 @@ data_dict = {
 for key, i in data_dict.items():
     print(f'{key}: {i.shape}')
 
+# Set seed (must come BEFORE load_model)
+keras.utils.set_random_seed(2026)
+
 # Load trained estimator
 approximator = keras.saving.load_model('../training_checkpoints/driftdm_uniform_priors_sdr_fixed.keras')
 
